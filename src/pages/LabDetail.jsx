@@ -94,7 +94,7 @@ export default function LabDetail() {
                 {copied ? "Copied" : "Copy"}
               </button>
             </div>
-            <pre className="code overflow-auto px-4 py-3.5 text-[#dfe6f7]" style={{ maxHeight: 460 }}>
+            <pre className="code overflow-auto px-4 py-3.5 text-mist" style={{ maxHeight: 460 }}>
               {lab.code}
             </pre>
             <p className="border-t border-white/10 px-4 py-2.5 text-[0.72rem] text-faint">
@@ -105,7 +105,7 @@ export default function LabDetail() {
             <div className="border-b border-white/10 px-4 py-2.5 text-[0.72rem] text-soft">
               Expected result
             </div>
-            <p className="px-4 py-3.5 text-sm leading-relaxed text-[#c3cde2]">{lab.output}</p>
+            <p className="px-4 py-3.5 text-sm leading-relaxed text-soft">{lab.output}</p>
           </div>
         </div>
       )}
@@ -117,7 +117,7 @@ export default function LabDetail() {
             Expected output
           </h2>
           {isPython ? (
-            <pre className="code mt-3 whitespace-pre-wrap rounded-lg border border-white/10 bg-black/25 p-3.5 text-[0.78rem] text-[#a9b8d4]">
+            <pre className="code mt-3 whitespace-pre-wrap rounded-lg border border-ink/10 bg-ink/5 p-3.5 text-[0.78rem] text-soft">
               {lab.output}
             </pre>
           ) : (
@@ -127,7 +127,7 @@ export default function LabDetail() {
 
         <Panel>
           <h2 className="text-sm font-semibold">What this teaches</h2>
-          <p className="mt-2 max-w-[60ch] text-sm leading-[1.75] text-[#c3cde2]">{lab.notes}</p>
+          <p className="mt-2 max-w-[60ch] text-sm leading-[1.75] text-soft">{lab.notes}</p>
         </Panel>
       </div>
 

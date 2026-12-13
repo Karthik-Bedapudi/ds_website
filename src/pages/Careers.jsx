@@ -13,7 +13,7 @@ export default function Careers({ profile }) {
       <PageHead
         kicker="Careers"
         title="Pick the role, plan the gap."
-        lead="Four common starting roles for this background, with the skills each one asks for and the next practical step. Your pick filters hackathons on the site."
+        lead="Five common starting roles for this background, with the skills each one asks for and the next practical step. Your pick filters hackathons on the site."
       />
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -36,7 +36,7 @@ export default function Careers({ profile }) {
                 </button>
               </div>
 
-              <p className="mt-2.5 text-sm leading-relaxed text-[#c3cde2]">{career.summary}</p>
+              <p className="mt-2.5 text-sm leading-relaxed text-soft">{career.summary}</p>
 
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {career.skills.map((skill) => (
@@ -62,7 +62,7 @@ export default function Careers({ profile }) {
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-teal/40 bg-teal/10 font-mono text-[0.7rem] text-teal">
                     {index + 1}
                   </span>
-                  <p className="text-sm leading-relaxed text-[#c3cde2]">{step}</p>
+                  <p className="text-sm leading-relaxed text-soft">{step}</p>
                 </li>
               ))}
             </ol>

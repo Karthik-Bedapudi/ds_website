@@ -54,7 +54,7 @@ export default function Hackathons({ profile }) {
                 </div>
               </dl>
 
-              <p className="mt-3 text-sm leading-relaxed text-[#c3cde2]">{event.note}</p>
+              <p className="mt-3 text-sm leading-relaxed text-soft">{event.note}</p>
 
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {event.tags.map((tag) => (

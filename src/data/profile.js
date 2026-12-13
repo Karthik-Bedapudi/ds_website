@@ -2,8 +2,8 @@
 // The site also lets you edit them in the browser (About page → Edit details),
 // and saved edits stay in localStorage on this device.
 export const defaultProfile = {
-  name: "Manchala Bhargavi",
-  roll: "24102A030088",
+  name: "Bedapudi Karthik",
+  roll: "24102A030125",
   programme: "B.Tech (Data Science)",
   department: "Data Science",
   section: "2",
@@ -14,10 +14,10 @@ export const defaultProfile = {
   facultyRole: "Assistant Professor",
   primarySubject: "Data Science",
   primarySubjectCode: "22DS102006",
-  email: "bhargavi@example.edu",
-  linkedin: "https://www.linkedin.com/in/manchala-bhargavi-aa65222ba/",
-  github: "https://github.com/manchalabhargavi307-afk",
-  targetRole: "Data Scientist",
+  email: "",
+  linkedin: "",
+  github: "",
+  targetRole: "AI & ML Engineer",
   pitch:
-    "Third-year Data Science student. I build small, honest things with Python: cleaning messy datasets, drawing plots that explain themselves, and putting models in front of real questions. This library holds my syllabus notes and lab work for Data Science and Cloud Computing.",
+    "Third-year Data Science student, moving into AI and machine learning. I build small, honest things with Python: cleaning messy datasets, training models that I can explain, and putting them in front of real questions. This library holds my syllabus notes and lab work for Data Science and Cloud Computing.",
 };

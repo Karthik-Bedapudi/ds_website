@@ -109,30 +109,39 @@ export default function IdCard({ profile }) {
           <div className="glass p-5">
             <h2 className="text-sm font-semibold">Contact</h2>
             <ul className="mt-3 space-y-2 text-sm">
-              <li className="flex items-center gap-2 text-soft">
-                <span className="text-faint">Email</span>
-                <span className="truncate">{profile.email}</span>
-              </li>
-              <li>
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 text-soft hover:text-teal"
-                >
-                  <LinkedInIcon size={14} /> LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 text-soft hover:text-teal"
-                >
-                  <GitHubIcon size={14} /> GitHub
-                </a>
-              </li>
+              {profile.email ? (
+                <li className="flex items-center gap-2 text-soft">
+                  <span className="text-faint">Email</span>
+                  <span className="truncate">{profile.email}</span>
+                </li>
+              ) : null}
+              {profile.linkedin ? (
+                <li>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2 text-soft hover:text-teal"
+                  >
+                    <LinkedInIcon size={14} /> LinkedIn
+                  </a>
+                </li>
+              ) : null}
+              {profile.github ? (
+                <li>
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2 text-soft hover:text-teal"
+                  >
+                    <GitHubIcon size={14} /> GitHub
+                  </a>
+                </li>
+              ) : null}
+              {!profile.email && !profile.github && !profile.linkedin ? (
+                <li className="text-faint">Add your email and links on the About page.</li>
+              ) : null}
             </ul>
           </div>
 

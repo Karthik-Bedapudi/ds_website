@@ -41,7 +41,7 @@ months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
 users = [120, 180, 165, 240, 310, 402]
 
 plt.figure(figsize=(6, 3.2))
-plt.plot(months, users, marker="o", color="#8f7dff")
+plt.plot(months, users, marker="o", color="#4f46e5")
 plt.title("Monthly lab logins")
 plt.ylabel("Students")
 plt.grid(alpha=0.25)

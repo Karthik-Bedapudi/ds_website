@@ -44,7 +44,7 @@ export default function Projects() {
               ))}
             </div>
 
-            <p className="mt-auto border-t border-white/10 pt-3 text-[0.82rem] text-[#c3cde2]">
+            <p className="mt-auto border-t border-white/10 pt-3 text-[0.82rem] text-soft">
               {project.result}
             </p>
           </Panel>

@@ -209,7 +209,7 @@ export default function PyLab({
           spellCheck={false}
           readOnly={!editable}
           aria-label="Python code"
-          className="code block w-full resize-y border-0 bg-transparent px-4 py-3.5 text-[#dfe6f7] outline-none focus:ring-0"
+          className="code block w-full resize-y border-0 bg-transparent px-4 py-3.5 text-mist outline-none focus:ring-0"
           style={{ height }}
         />
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-4 py-2.5">
@@ -234,7 +234,7 @@ export default function PyLab({
 
         <div ref={outputRef} className="flex-1 space-y-4 overflow-auto px-4 py-3.5">
           {error ? (
-            <pre className="code whitespace-pre-wrap text-[#ffb3b3]">{error}</pre>
+            <pre className="code whitespace-pre-wrap text-[#b42318]">{error}</pre>
           ) : lines.length === 0 && figures.length === 0 ? (
             <p className="text-sm text-faint">
               {expected
@@ -244,7 +244,7 @@ export default function PyLab({
           ) : null}
 
           {lines.length ? (
-            <pre className="code whitespace-pre-wrap text-[#cfe0ff]">{lines.join("\n")}</pre>
+            <pre className="code whitespace-pre-wrap text-mist">{lines.join("\n")}</pre>
           ) : null}
 
           {figures.map((src, index) => (
@@ -252,7 +252,7 @@ export default function PyLab({
               key={index}
               src={src}
               alt={`Plot ${index + 1} from the run`}
-              className="w-full rounded-lg border border-white/10 bg-white"
+              className="w-full rounded-lg border border-ink/10 bg-[#ffffff]"
             />
           ))}
         </div>

@@ -51,12 +51,16 @@ export default function About({ profile, setProfile }) {
               <Pencil size={15} aria-hidden="true" />
               {editing ? "Close the form" : "Edit details"}
             </button>
-            <a href={profile.github} target="_blank" rel="noreferrer" className="btn-ghost">
-              <GitHubIcon size={15} /> GitHub
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn-ghost">
-              <LinkedInIcon size={15} /> LinkedIn
-            </a>
+            {profile.github ? (
+              <a href={profile.github} target="_blank" rel="noreferrer" className="btn-ghost">
+                <GitHubIcon size={15} /> GitHub
+              </a>
+            ) : null}
+            {profile.linkedin ? (
+              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn-ghost">
+                <LinkedInIcon size={15} /> LinkedIn
+              </a>
+            ) : null}
           </>
         }
       />
@@ -80,7 +84,7 @@ export default function About({ profile, setProfile }) {
                 <p className="mt-0.5 font-mono text-[0.72rem] text-faint">{profile.roll}</p>
               </div>
             </div>
-            <p className="mt-4 max-w-[68ch] text-sm leading-[1.8] text-[#c3cde2]">{profile.pitch}</p>
+            <p className="mt-4 max-w-[68ch] text-sm leading-[1.8] text-soft">{profile.pitch}</p>
             <dl className="mt-4 grid gap-3 border-t border-white/10 pt-4 text-sm sm:grid-cols-2">
               <div>
                 <dt className="text-[0.7rem] text-faint">College</dt>
@@ -96,10 +100,12 @@ export default function About({ profile, setProfile }) {
                   {profile.faculty}, {profile.facultyRole}
                 </dd>
               </div>
-              <div>
-                <dt className="text-[0.7rem] text-faint">Email</dt>
-                <dd className="mt-0.5">{profile.email}</dd>
-              </div>
+              {profile.email ? (
+                <div>
+                  <dt className="text-[0.7rem] text-faint">Email</dt>
+                  <dd className="mt-0.5">{profile.email}</dd>
+                </div>
+              ) : null}
             </dl>
           </Panel>
 

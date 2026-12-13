@@ -9,7 +9,7 @@ export const hackathons = [
     mode: "Team of 6",
     prize: "₹1,00,000 per winning team",
     tags: ["Python", "Open data", "Social impact"],
-    fits: ["Data Scientist", "ML Engineer", "Full-Stack AI Developer"],
+    fits: ["AI & ML Engineer", "Data Scientist", "ML Engineer", "Full-Stack AI Developer"],
     status: "Open",
     note: "Problem statements drop in December. Pick one with a public dataset so you can show a working model, not slides.",
   },
@@ -20,7 +20,7 @@ export const hackathons = [
     mode: "Solo or pair",
     prize: "Internship interviews + ₹5,00,000",
     tags: ["NLP", "Tabular ML", "Feature engineering"],
-    fits: ["Data Scientist", "ML Engineer"],
+    fits: ["AI & ML Engineer", "Data Scientist", "ML Engineer"],
     status: "Open",
     note: "The leaderboard rewards a clean validation split and disciplined feature work more than exotic models.",
   },
@@ -42,7 +42,7 @@ export const hackathons = [
     mode: "Team of 4",
     prize: "₹75,000 pool",
     tags: ["Full stack", "APIs", "Design"],
-    fits: ["Full-Stack AI Developer", "Data Scientist"],
+    fits: ["AI & ML Engineer", "Full-Stack AI Developer", "Data Scientist"],
     status: "Coming soon",
     note: "Good place to pair a data model with a real interface. One person owns the demo script from hour one.",
   },
@@ -53,7 +53,7 @@ export const hackathons = [
     mode: "Solo",
     prize: "Ranking and badges",
     tags: ["Tabular", "Validation", "XGBoost"],
-    fits: ["Data Scientist", "ML Engineer"],
+    fits: ["AI & ML Engineer", "Data Scientist", "ML Engineer"],
     status: "Rolling",
     note: "Use it as a weekly gym. Two submissions a month keeps your feature habit alive.",
   },
@@ -130,38 +130,38 @@ export const projects = [
 export const skillTracks = [
   {
     name: "Python for data",
-    level: 62,
+    level: 100,
     topics: ["NumPy", "pandas", "clean code", "typing"],
-    next: "Finish the pandas groupby challenges",
+    next: "Complete",
     colour: "violet",
-  },
-  {
-    name: "Statistics",
-    level: 48,
-    topics: ["inference", "regression", "A/B tests"],
-    next: "Run a two-sample t-test on lab data",
-    colour: "teal",
   },
   {
     name: "Machine learning",
-    level: 34,
+    level: 100,
     topics: ["split and score", "trees", "clustering"],
-    next: "Compare kNN with a decision tree on iris",
-    colour: "amber",
-  },
-  {
-    name: "Cloud and DevOps",
-    level: 41,
-    topics: ["Docker", "Terraform", "IAM", "S3"],
-    next: "Deploy the library API to one function",
+    next: "Complete",
     colour: "teal",
   },
   {
-    name: "SQL",
-    level: 55,
-    topics: ["joins", "window functions", "indexes"],
-    next: "Rewrite three groupby answers as SQL",
+    name: "Deep learning",
+    level: 67,
+    topics: ["CNNs", "RNNs", "transformers", "regularisation"],
+    next: "Finish transformers",
+    colour: "amber",
+  },
+  {
+    name: "PyTorch for DL",
+    level: 10,
+    topics: ["tensors", "autograd", "training loop"],
+    next: "Small CNN on MNIST",
     colour: "violet",
+  },
+  {
+    name: "LangChain & LangGraph",
+    level: 50,
+    topics: ["chains", "tools", "agents", "graphs"],
+    next: "One agent with a tool",
+    colour: "teal",
   },
 ];
 
@@ -181,6 +181,20 @@ export const challenges = [
 ];
 
 export const careers = [
+  {
+    role: "AI & ML Engineer",
+    summary:
+      "Trains the model and ships it: data pipelines, deep learning, honest evaluation, and a service that answers in milliseconds.",
+    skills: ["Python", "PyTorch", "Deep learning", "LangChain", "MLOps"],
+    start: "₹8–16 LPA",
+    growth: "Fast growth where models reach real users",
+    steps: [
+      "Train one deep learning model end to end in PyTorch and report its errors, not only its accuracy.",
+      "Put a model behind an API and log every request.",
+      "Learn retrieval, then one agent framework such as LangChain or LangGraph.",
+      "Write up one project with the metrics, the failure cases and the running cost.",
+    ],
+  },
   {
     role: "Data Scientist",
     summary:

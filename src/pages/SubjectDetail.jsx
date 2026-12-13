@@ -95,7 +95,7 @@ export default function SubjectDetail() {
 
                     {isOpen ? (
                       <div className="mt-4 space-y-4 border-t border-white/10 pt-4">
-                        <p className="max-w-[68ch] text-sm leading-[1.75] text-[#c3cde2]">{module.notes}</p>
+                        <p className="max-w-[68ch] text-sm leading-[1.75] text-soft">{module.notes}</p>
                         <div>
                           <p className="mb-2 text-[0.72rem] text-faint">Topics in this module</p>
                           <ul className="grid gap-2 sm:grid-cols-2">

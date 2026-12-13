@@ -4,15 +4,22 @@
   --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-night: #06080f;
-  --color-deep: #0a0f1b;
-  --color-panel: #0f1626;
-  --color-mist: #e9edf8;
-  --color-soft: #9ba7c0;
-  --color-faint: #6c7890;
-  --color-violet: #8f7dff;
-  --color-teal: #35d6bd;
-  --color-amber: #f2b874;
+  /* Light paper theme. The class names are kept from the first build,
+     so tokens such as "night" now mean the paper canvas. */
+  --color-night: #f4f5f9;
+  --color-deep: #ffffff;
+  --color-panel: #ffffff;
+  --color-mist: #0f172a;
+  --color-soft: #4b5768;
+  --color-faint: #78849a;
+  --color-violet: #4f46e5;
+  --color-teal: #0f766e;
+  --color-amber: #b45309;
+  --color-ink: #0f172a;
+
+  /* Every "white" utility becomes an ink tint, so borders and dividers
+     written for the dark build read as hairlines on paper. */
+  --color-white: #0f172a;
 }
 
 @layer base {
@@ -40,12 +47,12 @@
   }
 
   ::selection {
-    background: rgba(143, 125, 255, 0.35);
-    color: #fff;
+    background: rgba(79, 70, 229, 0.18);
+    color: #0f172a;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-teal);
+    outline: 2px solid var(--color-violet);
     outline-offset: 3px;
     border-radius: 8px;
   }
@@ -55,15 +62,15 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #070a12;
+    background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #222c42;
+    background: #d3d9e5;
     border-radius: 999px;
-    border: 2px solid #070a12;
+    border: 2px solid #f4f5f9;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2f3b57;
+    background: #b8c1d1;
   }
 
   input,
@@ -75,7 +82,8 @@
 }
 
 @layer components {
-  /* Soft light behind everything. Slow drift, switched off for reduced motion. */
+  /* Soft light behind the page: paper wash, one cool and one warm edge,
+     a fine grid that fades out. */
   .aurora {
     position: fixed;
     inset: 0;
@@ -83,74 +91,64 @@
     overflow: hidden;
     pointer-events: none;
     background:
-      radial-gradient(1100px 660px at 10% -12%, rgba(143, 125, 255, 0.2), transparent 62%),
-      radial-gradient(880px 580px at 92% 2%, rgba(53, 214, 189, 0.13), transparent 64%),
-      radial-gradient(760px 560px at 46% 112%, rgba(242, 184, 116, 0.07), transparent 62%),
-      linear-gradient(180deg, #06080f 0%, #070b14 46%, #05070d 100%);
+      radial-gradient(900px 520px at 6% -10%, rgba(79, 70, 229, 0.13), transparent 60%),
+      radial-gradient(780px 520px at 97% 2%, rgba(15, 118, 110, 0.1), transparent 62%),
+      radial-gradient(680px 440px at 48% 108%, rgba(180, 83, 9, 0.06), transparent 60%),
+      linear-gradient(180deg, #f8f9fd 0%, #f3f4f9 44%, #eef0f7 100%);
   }
 
   .aurora::after {
     content: "";
     position: absolute;
-    inset: -25%;
-    background: conic-gradient(
-      from 200deg at 50% 42%,
-      rgba(143, 125, 255, 0.11),
-      transparent 28%,
-      rgba(53, 214, 189, 0.1),
-      transparent 64%,
-      rgba(242, 184, 116, 0.05),
-      transparent 88%
-    );
-    filter: blur(90px);
-    animation: aurora-drift 40s linear infinite;
-  }
-
-  @keyframes aurora-drift {
-    to {
-      transform: rotate(360deg);
-    }
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(circle at 50% -10%, #000 0%, transparent 70%);
+    mask-image: radial-gradient(circle at 50% -10%, #000 0%, transparent 70%);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .aurora::after {
-      animation: none;
-    }
     html {
       scroll-behavior: auto;
     }
   }
 
   .glass {
-    background: linear-gradient(158deg, rgba(255, 255, 255, 0.062), rgba(255, 255, 255, 0.018));
-    border: 1px solid rgba(255, 255, 255, 0.085);
-    border-radius: 20px;
-    backdrop-filter: blur(18px) saturate(135%);
-    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    border-radius: 18px;
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 24px 48px -34px rgba(0, 0, 0, 0.9);
+      0 1px 2px rgba(15, 23, 42, 0.04),
+      0 20px 38px -30px rgba(15, 23, 42, 0.55);
   }
 
   .glass-dim {
-    background: rgba(255, 255, 255, 0.032);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    border-radius: 14px;
   }
 
   .lift {
     transition:
       transform 220ms ease,
       border-color 220ms ease,
+      box-shadow 220ms ease,
       background 220ms ease;
   }
   .lift:hover {
     transform: translateY(-2px);
-    border-color: rgba(143, 125, 255, 0.4);
+    border-color: rgba(79, 70, 229, 0.32);
+    box-shadow:
+      0 2px 4px rgba(15, 23, 42, 0.05),
+      0 26px 42px -30px rgba(15, 23, 42, 0.55);
   }
 
   .text-gradient {
-    background: linear-gradient(96deg, #f4f7ff 8%, #c9c2ff 48%, #7ff0dd 96%);
+    background: linear-gradient(96deg, #0f172a 6%, #4338ca 54%, #0f766e 96%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -158,7 +156,7 @@
 
   .rule {
     height: 1px;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0));
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.14), rgba(15, 23, 42, 0));
   }
 
   .chip {
@@ -166,8 +164,8 @@
     align-items: center;
     gap: 0.4rem;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    background: rgba(15, 23, 42, 0.035);
     padding: 0.2rem 0.65rem;
     font-size: 0.75rem;
     line-height: 1.5;
@@ -178,8 +176,8 @@
   .field {
     width: 100%;
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    background: rgba(6, 9, 16, 0.55);
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    background: #ffffff;
     padding: 0.6rem 0.85rem;
     font-size: 0.9rem;
     color: var(--color-mist);
@@ -190,8 +188,8 @@
   }
   .field:focus {
     outline: none;
-    border-color: rgba(53, 214, 189, 0.55);
-    box-shadow: 0 0 0 3px rgba(53, 214, 189, 0.12);
+    border-color: rgba(79, 70, 229, 0.55);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.13);
   }
 
   .btn-primary {
@@ -203,22 +201,26 @@
     padding: 0.62rem 1.1rem;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #06121a;
-    background: linear-gradient(100deg, #7ff0dd, #8f7dff 92%);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 12px 30px -18px rgba(143, 125, 255, 0.9);
+    color: #ffffff;
+    background: #0f172a;
+    border: 1px solid #0f172a;
+    box-shadow: 0 12px 26px -18px rgba(15, 23, 42, 0.9);
     transition:
-      filter 180ms ease,
-      transform 180ms ease;
+      background 180ms ease,
+      transform 180ms ease,
+      box-shadow 180ms ease;
   }
   .btn-primary:hover {
-    filter: brightness(1.07);
+    background: #1e2a44;
     transform: translateY(-1px);
+    box-shadow: 0 16px 30px -18px rgba(15, 23, 42, 0.9);
   }
   .btn-primary:disabled {
-    filter: grayscale(0.4) brightness(0.8);
+    background: #8b94a6;
+    border-color: #8b94a6;
     cursor: not-allowed;
     transform: none;
+    box-shadow: none;
   }
 
   .btn-ghost {
@@ -231,15 +233,15 @@
     font-size: 0.9rem;
     font-weight: 500;
     color: var(--color-mist);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    background: rgba(255, 255, 255, 0.9);
     transition:
       background 180ms ease,
       border-color 180ms ease;
   }
   .btn-ghost:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.26);
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.3);
   }
 
   .code {
@@ -265,8 +267,15 @@
   }
   .rail-link:hover {
     color: var(--color-mist);
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(15, 23, 42, 0.045);
   }
+
+  .rail-link.active {
+    color: #3730a3;
+    background: rgba(79, 70, 229, 0.1);
+    border-color: rgba(79, 70, 229, 0.26);
+  }
+
   @media print {
     .aurora,
     .print\:hidden {
@@ -289,11 +298,5 @@
     .id-card .bg-night\/60 {
       background: #eef1f8 !important;
     }
-  }
-
-  .rail-link.active {
-    color: #fff;
-    background: linear-gradient(100deg, rgba(143, 125, 255, 0.2), rgba(53, 214, 189, 0.07));
-    border-color: rgba(143, 125, 255, 0.34);
   }
 }
