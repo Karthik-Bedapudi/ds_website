@@ -90,7 +90,6 @@ export default function CursorFx() {
       frame = window.requestAnimationFrame(tick);
     }
 
-    show();
     frame = window.requestAnimationFrame(tick);
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("pointerdown", down, { passive: true });

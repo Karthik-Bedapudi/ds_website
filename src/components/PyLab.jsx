@@ -234,7 +234,7 @@ export default function PyLab({
 
         <div ref={outputRef} className="flex-1 space-y-4 overflow-auto px-4 py-3.5">
           {error ? (
-            <pre className="code whitespace-pre-wrap text-[#eda98c]">{error}</pre>
+            <pre className="code whitespace-pre-wrap text-[#e58f7a]">{error}</pre>
           ) : lines.length === 0 && figures.length === 0 ? (
             <p className="text-sm text-faint">
               {expected

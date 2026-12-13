@@ -4,22 +4,23 @@
   --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Forest and clay theme. Token names are kept from the first build,
-     so "night" means the page canvas and "ink" means the warm cream text.
-     "violet" is the sage accent and "teal" is the clay accent. */
-  --color-night: #0b1411;
-  --color-deep: #101c17;
-  --color-panel: #14201b;
-  --color-mist: #f4eee2;
-  --color-soft: #c3b8a4;
-  --color-faint: #8f8574;
-  --color-violet: #b9d3a8;
-  --color-teal: #e39168;
-  --color-amber: #e8c98a;
-  --color-ink: #f4eee2;
+  /* Warm Editorial Dark. Token names are kept from the first build:
+     "night" is the base, "deep"/"panel" are the surfaces, "mist"/"ink" are the
+     primary text, "soft" is the body copy, "violet" is the terracotta accent
+     and "teal" is the muted slate blue accent. */
+  --color-night: #141413;
+  --color-deep: #1e1d1b;
+  --color-panel: #1e1d1b;
+  --color-mist: #f4f1ea;
+  --color-soft: #9c978e;
+  --color-faint: #85817a;
+  --color-violet: #d97757;
+  --color-teal: #6a9bcc;
+  --color-amber: #c89b5c;
+  --color-ink: #f4f1ea;
 
-  /* Warm hairlines for borders and dividers. */
-  --color-white: #fdf6ea;
+  /* Borders read as the 1px warm line #2e2c29. */
+  --color-white: #f4f1ea;
 }
 
 @layer base {
@@ -44,15 +45,16 @@
     font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 1.1;
+    color: var(--color-mist);
   }
 
   ::selection {
-    background: rgba(232, 201, 138, 0.3);
-    color: #fdf6ea;
+    background: rgba(217, 119, 87, 0.3);
+    color: #f4f1ea;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-amber);
+    outline: 2px solid var(--color-violet);
     outline-offset: 3px;
     border-radius: 8px;
   }
@@ -65,12 +67,12 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #2a3a31;
+    background: #2e2c29;
     border-radius: 999px;
-    border: 2px solid #0b1411;
+    border: 2px solid #141413;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #3b4f42;
+    background: #3d3a36;
   }
 
   input,
@@ -82,8 +84,7 @@
 }
 
 @layer components {
-  /* Soft forest wash: sage above, clay to the right, ochre at the foot,
-     over a dark green ground with a faint paper grain grid. */
+  /* Soft warm wash over the charcoal base. No glow, no bloom. */
   .aurora {
     position: fixed;
     inset: 0;
@@ -91,10 +92,10 @@
     overflow: hidden;
     pointer-events: none;
     background:
-      radial-gradient(880px 520px at 2% -10%, rgba(160, 192, 138, 0.22), transparent 62%),
-      radial-gradient(760px 500px at 100% 2%, rgba(211, 132, 92, 0.18), transparent 64%),
-      radial-gradient(720px 460px at 46% 112%, rgba(216, 184, 120, 0.14), transparent 62%),
-      linear-gradient(180deg, #12211a 0%, #0d1713 48%, #0a120f 100%);
+      radial-gradient(880px 520px at 2% -10%, rgba(217, 119, 87, 0.1), transparent 62%),
+      radial-gradient(760px 500px at 100% 0%, rgba(106, 155, 204, 0.07), transparent 64%),
+      radial-gradient(720px 460px at 44% 112%, rgba(200, 155, 92, 0.06), transparent 62%),
+      linear-gradient(180deg, #171615 0%, #141413 52%, #121211 100%);
   }
 
   .aurora::after {
@@ -102,8 +103,8 @@
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(to right, rgba(244, 238, 226, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(244, 238, 226, 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgba(244, 241, 234, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 241, 234, 0.035) 1px, transparent 1px);
     background-size: 58px 58px;
     -webkit-mask-image: radial-gradient(circle at 46% -6%, #000 0%, transparent 74%);
     mask-image: radial-gradient(circle at 46% -6%, #000 0%, transparent 74%);
@@ -115,17 +116,13 @@
     }
   }
 
-  /* Panels: deep green clay, a warm hairline edge. */
+  /* Panels: flat espresso surface with one warm hairline. */
   .glass {
     position: relative;
-    background: linear-gradient(168deg, rgba(26, 40, 33, 0.92), rgba(12, 22, 18, 0.86));
-    border: 1px solid rgba(244, 238, 226, 0.1);
+    background: #1e1d1b;
+    border: 1px solid #2e2c29;
     border-radius: 18px;
-    backdrop-filter: blur(14px) saturate(112%);
-    -webkit-backdrop-filter: blur(14px) saturate(112%);
-    box-shadow:
-      inset 0 1px 0 rgba(244, 238, 226, 0.07),
-      0 22px 44px -32px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 18px 34px -30px rgba(0, 0, 0, 0.85);
   }
 
   .glass::before {
@@ -137,9 +134,9 @@
     pointer-events: none;
     background: linear-gradient(
       135deg,
-      rgba(185, 211, 168, 0.55) 0%,
-      rgba(232, 201, 138, 0.28) 42%,
-      rgba(227, 145, 104, 0.5) 100%
+      rgba(217, 119, 87, 0.4) 0%,
+      rgba(46, 44, 41, 0.2) 48%,
+      rgba(106, 155, 204, 0.35) 100%
     );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
@@ -149,39 +146,34 @@
       linear-gradient(#000 0 0) content-box,
       linear-gradient(#000 0 0);
     mask-composite: exclude;
-    opacity: 0.4;
-    transition: opacity 260ms ease;
+    opacity: 0.22;
+    transition: opacity 200ms ease;
   }
 
   .glass:hover::before {
-    opacity: 0.78;
+    opacity: 0.4;
   }
 
   .glass-dim {
-    background: rgba(244, 238, 226, 0.045);
-    border: 1px solid rgba(244, 238, 226, 0.09);
+    background: #1b1a18;
+    border: 1px solid #2e2c29;
     border-radius: 14px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
   }
 
   .lift {
     transition:
-      transform 220ms ease,
-      border-color 220ms ease,
-      box-shadow 220ms ease,
-      background 220ms ease;
+      transform 200ms ease,
+      border-color 200ms ease,
+      background 200ms ease;
   }
   .lift:hover {
-    transform: translateY(-3px);
-    border-color: rgba(185, 211, 168, 0.36);
-    box-shadow:
-      inset 0 1px 0 rgba(244, 238, 226, 0.08),
-      0 28px 50px -34px rgba(0, 0, 0, 0.95);
+    transform: translateY(-2px);
+    border-color: #3d3a36;
+    background: #222120;
   }
 
   .text-gradient {
-    background: linear-gradient(96deg, #fdf8ee 2%, #cfe0bd 48%, #e9a781 96%);
+    background: linear-gradient(96deg, #f4f1ea 4%, #e6d9cc 52%, #d97757 98%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -189,7 +181,7 @@
 
   .rule {
     height: 1px;
-    background: linear-gradient(90deg, rgba(244, 238, 226, 0.16), rgba(244, 238, 226, 0));
+    background: #2e2c29;
   }
 
   .chip {
@@ -197,8 +189,8 @@
     align-items: center;
     gap: 0.4rem;
     border-radius: 999px;
-    border: 1px solid rgba(244, 238, 226, 0.15);
-    background: rgba(244, 238, 226, 0.055);
+    border: 1px solid #33312d;
+    background: #24231f;
     padding: 0.2rem 0.65rem;
     font-size: 0.75rem;
     line-height: 1.5;
@@ -209,25 +201,22 @@
   .field {
     width: 100%;
     border-radius: 12px;
-    border: 1px solid rgba(244, 238, 226, 0.14);
-    background: rgba(244, 238, 226, 0.045);
+    border: 1px solid #2e2c29;
+    background: #191817;
     padding: 0.6rem 0.85rem;
     font-size: 0.9rem;
     color: var(--color-mist);
-    transition:
-      border-color 160ms ease,
-      box-shadow 160ms ease;
+    transition: border-color 160ms ease;
   }
   .field::placeholder {
     color: var(--color-faint);
   }
   .field:focus {
     outline: none;
-    border-color: rgba(232, 201, 138, 0.6);
-    box-shadow: 0 0 0 3px rgba(232, 201, 138, 0.16);
+    border-color: rgba(217, 119, 87, 0.7);
   }
 
-  /* Cream key with dark green text. Quiet, no glow. */
+  /* Terracotta key with charcoal text: strong contrast, no glow. */
   .btn-primary {
     display: inline-flex;
     align-items: center;
@@ -237,27 +226,24 @@
     padding: 0.62rem 1.1rem;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #13211a;
-    background: #f4eee2;
-    border: 1px solid #f4eee2;
-    box-shadow: 0 12px 26px -20px rgba(0, 0, 0, 0.9);
+    color: #141413;
+    background: #d97757;
+    border: 1px solid #d97757;
     transition:
-      background 180ms ease,
-      transform 180ms ease,
-      box-shadow 180ms ease;
+      background 160ms ease,
+      transform 160ms ease;
   }
   .btn-primary:hover {
-    background: #fdf8ee;
+    background: #e48b6b;
+    border-color: #e48b6b;
     transform: translateY(-1px);
-    box-shadow: 0 16px 30px -20px rgba(0, 0, 0, 0.9);
   }
   .btn-primary:disabled {
-    background: #2b3a31;
-    border-color: #2b3a31;
-    color: #8f8574;
+    background: #2e2c29;
+    border-color: #2e2c29;
+    color: #85817a;
     cursor: not-allowed;
     transform: none;
-    box-shadow: none;
   }
 
   .btn-ghost {
@@ -270,15 +256,15 @@
     font-size: 0.9rem;
     font-weight: 500;
     color: var(--color-mist);
-    border: 1px solid rgba(244, 238, 226, 0.16);
-    background: rgba(244, 238, 226, 0.06);
+    border: 1px solid #2e2c29;
+    background: #1e1d1b;
     transition:
-      background 180ms ease,
-      border-color 180ms ease;
+      background 160ms ease,
+      border-color 160ms ease;
   }
   .btn-ghost:hover {
-    background: rgba(244, 238, 226, 0.11);
-    border-color: rgba(232, 201, 138, 0.45);
+    background: #262521;
+    border-color: #3d3a36;
   }
 
   .code {
@@ -304,29 +290,24 @@
   }
   .rail-link:hover {
     color: var(--color-mist);
-    background: rgba(244, 238, 226, 0.07);
+    background: #222120;
   }
 
   .rail-link.active {
-    color: #f6f0e2;
-    background: rgba(185, 211, 168, 0.14);
-    border-color: rgba(185, 211, 168, 0.3);
+    color: #f4f1ea;
+    background: rgba(217, 119, 87, 0.14);
+    border-color: rgba(217, 119, 87, 0.4);
   }
 
   /* --- ID card motion --- */
   .id-card {
     transform-style: preserve-3d;
     animation: card-rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    transition:
-      transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1),
-      box-shadow 400ms ease;
+    transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   .id-card:hover {
     transform: perspective(1100px) rotateX(4deg) rotateY(-7deg) translateY(-4px);
-    box-shadow:
-      inset 0 1px 0 rgba(244, 238, 226, 0.1),
-      0 38px 64px -40px rgba(0, 0, 0, 0.95);
   }
 
   .id-card::after {
@@ -340,8 +321,8 @@
     background: linear-gradient(
       100deg,
       transparent 0%,
-      rgba(255, 248, 232, 0.14) 45%,
-      rgba(255, 248, 232, 0.04) 60%,
+      rgba(244, 241, 234, 0.1) 45%,
+      rgba(244, 241, 234, 0.03) 60%,
       transparent 100%
     );
     transform: translateX(-160%) rotate(10deg);
@@ -395,7 +376,7 @@
     }
   }
 
-  /* --- Cursor effect: a warm lantern, not a neon pointer --- */
+  /* --- Cursor effect: a faint warm lamp, no bloom --- */
   .fx-layer {
     position: fixed;
     inset: 0;
@@ -408,17 +389,11 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 340px;
-    height: 340px;
-    margin: -170px 0 0 -170px;
+    width: 320px;
+    height: 320px;
+    margin: -160px 0 0 -160px;
     border-radius: 999px;
-    background: radial-gradient(
-      circle,
-      rgba(232, 201, 138, 0.16) 0%,
-      rgba(185, 211, 168, 0.1) 44%,
-      transparent 70%
-    );
-    mix-blend-mode: screen;
+    background: radial-gradient(circle, rgba(217, 119, 87, 0.09) 0%, transparent 68%);
     will-change: transform;
   }
 
@@ -426,36 +401,36 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 34px;
-    height: 34px;
-    margin: -17px 0 0 -17px;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
     border-radius: 999px;
-    border: 1px solid rgba(232, 201, 138, 0.7);
+    border: 1px solid rgba(217, 119, 87, 0.65);
     transition:
-      width 200ms ease,
-      height 200ms ease,
-      margin 200ms ease,
-      border-color 200ms ease,
-      opacity 200ms ease;
+      width 180ms ease,
+      height 180ms ease,
+      margin 180ms ease,
+      border-color 180ms ease,
+      opacity 180ms ease;
     will-change: transform;
   }
 
   .fx-ring.is-active {
-    width: 56px;
-    height: 56px;
-    margin: -28px 0 0 -28px;
-    border-color: rgba(227, 145, 104, 0.9);
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+    border-color: rgba(106, 155, 204, 0.85);
   }
 
   .fx-dot {
     position: absolute;
     top: 0;
     left: 0;
-    width: 5px;
-    height: 5px;
-    margin: -2.5px 0 0 -2.5px;
+    width: 4px;
+    height: 4px;
+    margin: -2px 0 0 -2px;
     border-radius: 999px;
-    background: #f4eee2;
+    background: #f4f1ea;
   }
 
   .fx-ripple {
@@ -466,14 +441,14 @@
     height: 14px;
     margin: -7px 0 0 -7px;
     border-radius: 999px;
-    border: 1px solid rgba(227, 145, 104, 0.85);
+    border: 1px solid rgba(217, 119, 87, 0.7);
     animation: fx-ripple 700ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
   }
 
   @keyframes fx-ripple {
     0% {
       transform: scale(0.6);
-      opacity: 0.95;
+      opacity: 0.9;
     }
     100% {
       transform: scale(6.5);
