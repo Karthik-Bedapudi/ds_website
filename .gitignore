@@ -1,0 +1,11 @@
+node_modules
+dist
+.freebuff
+dist-ssr
+*.local
+.DS_Store
+Thumbs.db
+.vite
+npm-debug.log*
+.vercel
+.netlify
