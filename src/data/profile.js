@@ -14,9 +14,9 @@ export const defaultProfile = {
   facultyRole: "Assistant Professor",
   primarySubject: "Data Science",
   primarySubjectCode: "22DS102006",
-  email: "",
-  linkedin: "",
-  github: "",
+  email: "karthikbedapudi@gmail.com",
+  linkedin: "https://www.linkedin.com/in/karthik-bedapudi",
+  github: "https://github.com/Kartihk-Bedapudi",
   targetRole: "AI & ML Engineer",
   pitch:
     "Third-year Data Science student, moving into AI and machine learning. I build small, honest things with Python: cleaning messy datasets, training models that I can explain, and putting them in front of real questions. This library holds my syllabus notes and lab work for Data Science and Cloud Computing.",

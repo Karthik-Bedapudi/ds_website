@@ -37,10 +37,10 @@ export function SectionTitle({ children, aside }) {
 export function Meter({ value, tone = "violet", label }) {
   const fill =
     tone === "teal"
-      ? "linear-gradient(90deg,#0f766e,#4f46e5)"
+      ? "linear-gradient(90deg,#2dd4bf,#6366f1)"
       : tone === "amber"
-        ? "linear-gradient(90deg,#b45309,#4f46e5)"
-        : "linear-gradient(90deg,#4f46e5,#7c3aed)";
+        ? "linear-gradient(90deg,#fbbf24,#c084fc)"
+        : "linear-gradient(90deg,#6366f1,#c084fc)";
 
   return (
     <div>
@@ -79,9 +79,9 @@ export function AuroraRing({ value, size = 168, label = "Syllabus read" }) {
       <svg width={size} height={size} className="-rotate-90" aria-hidden="true">
         <defs>
           <linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#0f766e" />
-            <stop offset="55%" stopColor="#4f46e5" />
-            <stop offset="100%" stopColor="#7c3aed" />
+            <stop offset="0%" stopColor="#2dd4bf" />
+            <stop offset="55%" stopColor="#6366f1" />
+            <stop offset="100%" stopColor="#c084fc" />
           </linearGradient>
         </defs>
         <circle
@@ -89,7 +89,7 @@ export function AuroraRing({ value, size = 168, label = "Syllabus read" }) {
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="rgba(15,23,42,0.1)"
+          stroke="rgba(255,255,255,0.12)"
           strokeWidth={stroke}
         />
         <circle

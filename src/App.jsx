@@ -17,8 +17,18 @@ import About from "./pages/About.jsx";
 import { EmptyState } from "./components/ui.jsx";
 import { Link } from "react-router-dom";
 
+// Older saved copies can hold empty contact fields. Fill them from the file.
+function withContacts(saved) {
+  const merged = { ...defaultProfile, ...saved };
+  for (const key of ["email", "github", "linkedin", "targetRole"]) {
+    if (!merged[key]) merged[key] = defaultProfile[key];
+  }
+  return merged;
+}
+
 export default function App() {
-  const [profile, setProfile] = useStored("stacks.profile", defaultProfile);
+  const [saved, setProfile] = useStored("stacks.profile", defaultProfile);
+  const profile = withContacts(saved);
 
   return (
     <HashRouter>

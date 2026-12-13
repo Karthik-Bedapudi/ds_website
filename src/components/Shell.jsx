@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
+import CursorFx from "./CursorFx.jsx";
 import {
   Beaker,
   BookOpen,
@@ -65,6 +66,7 @@ export default function Shell({ profile, children }) {
   return (
     <div className="min-h-screen">
       <div className="aurora" aria-hidden="true" />
+      <CursorFx />
 
       {/* Desktop rail */}
       <aside className="fixed top-0 left-0 z-30 hidden h-screen w-[240px] flex-col gap-6 px-4 py-6 lg:flex">

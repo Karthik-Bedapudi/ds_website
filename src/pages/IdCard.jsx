@@ -37,7 +37,7 @@ export default function IdCard({ profile }) {
       />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
-        <div className="max-w-[430px]">
+        <div className="max-w-[430px] [perspective:1100px]">
           <div className="id-card glass overflow-hidden p-0">
             <div className="relative bg-gradient-to-br from-violet/35 via-transparent to-teal/25 px-6 pt-5 pb-6">
               <div className="flex items-start justify-between">
@@ -86,7 +86,7 @@ export default function IdCard({ profile }) {
                 {Array.from({ length: 54 }).map((_, index) => (
                   <span
                     key={index}
-                    className="bg-white/70"
+                    className="barcode-bar bg-white/70"
                     style={{
                       width: index % 7 === 0 ? 4 : index % 3 === 0 ? 2 : 1.5,
                       height: 26,
@@ -112,7 +112,9 @@ export default function IdCard({ profile }) {
               {profile.email ? (
                 <li className="flex items-center gap-2 text-soft">
                   <span className="text-faint">Email</span>
-                  <span className="truncate">{profile.email}</span>
+                  <a href={`mailto:${profile.email}`} className="truncate hover:text-teal">
+                    {profile.email}
+                  </a>
                 </li>
               ) : null}
               {profile.linkedin ? (
